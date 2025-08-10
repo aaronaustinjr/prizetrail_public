@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrizeTrail - Walk, Spin, Win!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #000;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #9b59b6, #3498db, #1abc9c, #f1c40f);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #9b59b6, #3498db, #1abc9c, #f1c40f);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #9b59b6, #3498db, #1abc9c, #f1c40f);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 60%; right: 10%; animation-delay: 2s; }
+        .floating-icon:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+        .floating-icon:nth-child(4) { top: 40%; right: 20%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #fff;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #bbb;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #bbb;
+            font-size: 1.1rem;
+        }
+
+        /* How it Works */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            color: #fff;
+            border-radius: 50%;
+            line-height: 60px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .step p {
+            color: #ccc;
+        }
+
+        /* Screenshots */
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .screenshot {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.02);
+        }
+
+        .phone-mockup {
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 25px;
+            margin: 0 auto 1rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .phone-screen {
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            right: 15px;
+            bottom: 20px;
+            background: linear-gradient(45deg, #ff6b35, #9b59b6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        /* Support Section */
+        .support {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .support-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .support-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .support-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .support-item h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .support-item p {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .support-item a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .support-item a:hover {
+            color: #f7931e;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #ff6b35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">PrizeTrail</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+            <button class="mobile-menu">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-icon">🏃‍♂️</div>
+        <div class="floating-icon">🎡</div>
+        <div class="floating-icon">🎟</div>
+        <div class="floating-icon">🏅</div>
+        
+        <div class="hero-content">
+            <h1>PrizeTrail</h1>
+            <p>Walk, Spin, Win! Turn your daily steps into amazing rewards.</p>
+            <a href="#features" class="cta-button">Discover the Magic</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="fade-in">
+        <h2 class="section-title">Incredible Features</h2>
+        <p class="section-subtitle">Transform your walking routine into an exciting adventure filled with rewards and achievements.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>Step Tracking</h3>
+                <p>Seamlessly integrates with Apple Health to track your daily steps automatically. Set goals, monitor progress, and see your achievements come to life.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🎡</span>
+                <h3>Spin Wheel</h3>
+                <p>Use your earned step points to spin the wheel and win tickets, bonus points, or extra spins. Every spin is a chance at amazing rewards!</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🏆</span>
+                <h3>Achievements</h3>
+                <p>Unlock dozens of achievements as you reach new milestones. From "First Steps" to "Walking Legend" - celebrate every victory!</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <h3>Daily Challenges</h3>
+                <p>Take on daily, weekly, and monthly challenges to keep you motivated. Each challenge completed brings you closer to epic rewards.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🎁</span>
+                <h3>Real Rewards</h3>
+                <p>Exchange your tickets for real gift cards from Amazon, Walmart, Target, Starbucks, and more. Your steps have real value!</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>Analytics</h3>
+                <p>Track your progress with beautiful analytics. See your daily stats, achievement progress, and how close you are to your next reward.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <h3 style="color: #fff; margin-bottom: 2rem; font-size: 2rem;">Join the Walking Revolution</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">10M+</span>
+                    <span class="stat-label">Steps Tracked</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Rewards Earned</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Achievements</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Motivation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="fade-in">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Getting started is simple. Follow these easy steps to begin your rewarding journey.</p>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Download & Sign Up</h3>
+                <p>Create your free account and connect with Apple Health to start tracking your steps automatically.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Walk & Earn Points</h3>
+                <p>Every 100 steps you take earns you 1 step point. The more you walk, the more points you collect!</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Spin the Wheel</h3>
+                <p>Spend 50 step points to spin the wheel and win tickets, bonus points, or extra spins. Pure excitement!</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Redeem Rewards</h3>
+                <p>Use your tickets to claim real gift cards from top retailers. Your healthy lifestyle pays off literally!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="fade-in">
+        <h2 class="section-title">App Screenshots</h2>
+        <p class="section-subtitle">Take a peek at the beautiful, intuitive interface that makes walking fun and rewarding.</p>
+        
+        <div class="screenshots">
+            <div class="screenshot">
+                <div class="phone-mockup">
+                    <div class="phone-screen">🏠<br>Home</div>
+                </div>
+                <h3 style="color: #fff;">Home Dashboard</h3>
+                <p style="color: #ccc;">Track your daily progress with beautiful animations and real-time step counting.</p>
+            </div>
+            
+            <div class="screenshot">
+                <div class="phone-mockup">
+                    <div class="phone-screen">🎡<br>Spin</div>
+                </div>
+                <h3 style="color: #fff;">Spin Wheel</h3>
+                <p style="color: #ccc;">Experience the thrill of spinning for amazing prizes and rewards.</p>
+            </div>
+            
+            <div class="screenshot">
+                <div class="phone-mockup">
+                    <div class="phone-screen">🎁<br>Rewards</div>
+                </div>
+                <h3 style="color: #fff;">Rewards Store</h3>
+                <p style="color: #ccc;">Browse and redeem your tickets for real gift cards from top brands.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="fade-in">
+        <div class="support">
+            <h2 class="section-title">Support & Help</h2>
+            <p class="section-subtitle">We're here to help you make the most of your PrizeTrail experience. Get support, report issues, or share feedback.</p>
+            
+            <div class="support-grid">
+                <div class="support-item">
+                    <span class="support-icon">📧</span>
+                    <h3>Email Support</h3>
+                    <p>Have a question or need help? Our support team is ready to assist you with any issues or concerns.</p>
+                    <a href="mailto:Aaronaustinjr@rocketmail.com">Aaronaustinjr@rocketmail.com</a>
+                </div>
+                
+                <div class="support-item">
+                    <span class="support-icon">🐛</span>
+                    <h3>Report a Bug</h3>
+                    <p>Found a bug? Let us know! We're constantly improving the app and your feedback helps us make it better.</p>
+                    <a href="mailto:Aaronaustinjr@rocketmail.com?subject=Bug Report">Report Bug</a>
+                </div>
+                
+                <div class="support-item">
+                    <span class="support-icon">💡</span>
+                    <h3>Feature Request</h3>
+                    <p>Have an idea for a new feature? We'd love to hear it! Your suggestions help shape the future of PrizeTrail.</p>
+                    <a href="mailto:Aaronaustinjr@rocketmail.com?subject=Feature Request">Suggest Feature</a>
+                </div>
+                
+                <div class="support-item">
+                    <span class="support-icon">❓</span>
+                    <h3>FAQ</h3>
+                    <p>Quick answers to common questions about step tracking, rewards, spinning, and account management.</p>
+                    <a href="#faq">View FAQ</a>
+                </div>
+                
+                <div class="support-item">
+                    <span class="support-icon">🔒</span>
+                    <h3>Privacy & Security</h3>
+                    <p>Your privacy matters. Learn about how we protect your data and use your health information responsibly.</p>
+                    <a href="mailto:Aaronaustinjr@rocketmail.com?subject=Privacy Inquiry">Privacy Info</a>
+                </div>
+                
+                <div class="support-item">
+                    <span class="support-icon">⭐</span>
+                    <h3>Leave a Review</h3>
+                    <p>Love PrizeTrail? Share your experience with others by leaving a review on the App Store!</p>
+                    <a href="#review">Rate on App Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="fade-in">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; margin-bottom: 1rem;">
+                <h3 style="color: #fff; margin-bottom: 1rem;">How do I earn step points?</h3>
+                <p style="color: #ccc;">You earn 1 step point for every 100 steps you take. The app automatically tracks your steps through Apple Health integration.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; margin-bottom: 1rem;">
+                <h3 style="color: #fff; margin-bottom: 1rem;">How often can I spin the wheel?</h3>
+                <p style="color: #ccc;">You can spin the wheel once per day as long as you have at least 50 step points. Each spin costs 50 points.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; margin-bottom: 1rem;">
+                <h3 style="color: #fff; margin-bottom: 1rem;">Are the gift cards real?</h3>
+                <p style="color: #ccc;">Yes! All gift cards are real and will be delivered via email once you redeem them with your tickets.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; margin-bottom: 1rem;">
+                <h3 style="color: #fff; margin-bottom: 1rem;">Is my health data safe?</h3>
+                <p style="color: #ccc;">Absolutely. We only access your step count data and never share your personal information with third parties.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#support">Support</a>
+                <a href="mailto:Aaronaustinjr@rocketmail.com?subject=Privacy Policy">Privacy Policy</a>
+                <a href="mailto:Aaronaustinjr@rocketmail.com?subject=Terms of Service">Terms of Service</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PrizeTrail. All rights reserved. Walk, Spin, Win!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const header = document.querySelector('header');
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Mobile menu functionality
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Add some interactive animations
+        document.querySelectorAll('.feature-card, .step, .screenshot').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Stats counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const targets = ['10M+', '50K+', '100+', '24/7'];
+            
+            counters.forEach((counter, index) => {
+                const target = targets[index];
+                let current = 0;
+                const increment = target.includes('M') ? 1000000 :
+                                 target.includes('K') ? 1000 : 1;
+                const max = parseInt(target) * (target.includes('M') ? 1000000 :
+                                               target.includes('K') ? 1000 : 1);
+                
+                if (!target.includes('24/7')) {
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= max) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            const formatted = current >= 1000000 ? 
+                                Math.floor(current / 1000000) + 'M+' :
+                                current >= 1000 ? 
+                                Math.floor(current / 1000) + 'K+' :
+                                current + '+';
+                            counter.textContent = formatted;
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Add floating animation to hero icons
+        function addFloatingAnimation() {
+            const icons = document.querySelectorAll('.floating-icon');
+            icons.forEach((icon, index) => {
+                setInterval(() => {
+                    const randomX = Math.random() * 20 - 10;
+                    const randomY = Math.random() * 20 - 10;
+                    icon.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${Math.random() * 10 - 5}deg)`;
+                }, 3000 + index * 500);
+            });
+        }
+
+        // Initialize floating animation
+        addFloatingAnimation();
+
+        // Add parallax effect to background
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const background = document.querySelector('.animated-bg');
+            background.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Add typing effect to hero text
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect on load
+        setTimeout(() => {
+            const heroTitle = document.querySelector('.hero h1');
+            const heroText = document.querySelector('.hero p');
+            
+            if (heroTitle && heroText) {
+                typeWriter(heroTitle, 'PrizeTrail', 150);
+                setTimeout(() => {
+                    typeWriter(heroText, 'Walk, Spin, Win! Turn your daily steps into amazing rewards.', 50);
+                }, 1500);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
